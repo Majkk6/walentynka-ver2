@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mam jedno pytanie... 🔥</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, #2b0000, #000);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  font-size: 28px;
+  margin: 20px 0;
+}
+
+img {
+  height: 250px;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(255, 0, 70, 0.6);
+}
+
+.buttons {
+  margin-top: 25px;
+}
+
+button {
+  padding: 12px 24px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  margin: 8px;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background: #ff0055;
+  color: white;
+  animation: pulse 1.2s infinite;
+}
+
+#noBtn {
+  background: #333;
+  color: #ff4d6d;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 15px #ff0055; }
+  50% { transform: scale(1.1); box-shadow: 0 0 35px #ff0055; }
+  100% { transform: scale(1); box-shadow: 0 0 15px #ff0055; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <img id="mainGif" src="gif1.gif">
+
+  <h1 id="question">
+    Mam ochotę Cię dziś rozpieszczać...<br>
+    Dasz się zaprosić na bardzo niegrzeczną randkę? 🔥
+  </h1>
+
+  <div class="buttons" id="buttons">
+    <button id="yesBtn">TAK... 😈</button>
+    <button id="noBtn">Nie 🙈</button>
+  </div>
+</div>
+
+<script>
+let noCount = 0;
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const question = document.getElementById("question");
+const mainGif = document.getElementById("mainGif");
+const buttons = document.getElementById("buttons");
+
+const phrases = [
+  "Nie 🙈",
+  "Na pewno...?",
+  "Obiecuję, że będę grzeczny... albo nie 😏",
+  "Najpierw zrobię Ci gorący masaż...",
+  "Wymasuję Ci całe ciało...",
+  "..Tam też..",
+  "Będzie bardzo przyjemnie...",
+  "Lubię, jak jesteś taka niedostępna...",
+  "Kliknij mnie jeszcze raz..",
+  "Ohhhh... ",
+  "Ahhh... ",
+  ];
+
+noBtn.addEventListener("click", () => {
+  noCount++;
+  yesBtn.style.fontSize = (18 + noCount * 5) + "px";
+  noBtn.innerText = phrases[Math.min(noCount, phrases.length - 1)];
+});
+
+yesBtn.addEventListener("click", () => {
+  question.innerHTML = "W takim razie... szykuj się na niezapomniany wieczór ❤️‍🔥";
+  mainGif.src = "gif2.gif";
+  buttons.style.display = "none";
+});
+</script>
+
+</body>
+</html>
